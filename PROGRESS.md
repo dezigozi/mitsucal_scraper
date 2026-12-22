@@ -27,8 +27,8 @@
 - スクレイパー本体は運用フェーズ（ジャンル列＋価格履歴Excel対応済み、2026-07-16 本番クロール完走：163車種・8148行）
 
 ## 次にやること
-- **mini 移行の残り**：mini の Dropbox で みつかる君 フォルダを同期 → MacBook の週次を止める → archive/ と .env を mini へ写す（.env に MAIL_USER・MAIL_APP_PASSWORD を足す）→
-  `MITSUCAL_EXPORT_BASE=<一時フォルダ> TEST_MAXCARS=2 node biweekly_crawl.js` → launchd 登録。次の実行週は 2026-12-28
+- **mini 移行の残り**：mini の Dropbox で みつかる君 フォルダを同期 → MacBook の週次が止まっているのを確認 → launchd 登録。次の実行週は 2026-12-28
+  - 済み：archive/ と .env のコピー、2車種テスト（2026-12-22 16:59 完走）
 - 2026-10-19（月）の初回自動取得の結果を biweekly.log と Dropbox の 20261019 フォルダで確認
 - 運用フェーズ：差分と価格履歴Excelを確認、比較カードでEマエカワとの価格差をチェック
 - （任意）比較ジャンル追加は compare.js の GENRES に1行足すだけ（ドラレコ等はカテゴリ名の対応要確認）
