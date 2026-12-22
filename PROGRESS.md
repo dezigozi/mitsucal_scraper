@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## いま何をやっているか
-- **2026-12-22 定期実行を MacBook から Mac mini へ移行中（ブランチ feature/mini-biweekly）**：結果の知らせを macOS 通知からメールに変更（`mail.js`、送れない分は `outbox/` に残る）。
+- **2026-12-22 定期実行を MacBook から Mac mini へ移行（mini の launchd に登録済み、月曜8:30。MacBook 側は停止済み）**：結果の知らせを macOS 通知からメールに変更（`mail.js`、送れない分は `outbox/` に残る）。
   保存先は今までどおり Dropbox の みつかる君 フォルダ（ホームからの相対にした）。Eマエカワとの比較は mini の `../e-maekawa_search/output` の最新 CSV を読む
 - **2026-10-15 2週おき自動取得＋Dropbox保存を実装**
   - launchd `com.mitsucal.searchkun.biweekly`（~/Library/LaunchAgents/、テンプレは repo の launchd/）が毎週月曜 8:30 に `biweekly_crawl.js` を起動（Eマエカワは 8:00）
@@ -27,8 +27,8 @@
 - スクレイパー本体は運用フェーズ（ジャンル列＋価格履歴Excel対応済み、2026-07-16 本番クロール完走：163車種・8148行）
 
 ## 次にやること
-- **mini 移行の残り**：mini の Dropbox で みつかる君 フォルダを同期 → MacBook の週次が止まっているのを確認 → launchd 登録。次の実行週は 2026-12-28
-  - 済み：archive/ と .env のコピー、2車種テスト（2026-12-22 16:59 完走）
+- **2026-12-28（月）8:30 の mini での初回を確認**：完走メール、Dropbox の 2026/スクレイピング/20261228、biweekly.log
+  - 確認済み：2車種テスト（2026-12-22 完走・メール到着）、launchd から Dropbox への書き込み
 - 2026-10-19（月）の初回自動取得の結果を biweekly.log と Dropbox の 20261019 フォルダで確認
 - 運用フェーズ：差分と価格履歴Excelを確認、比較カードでEマエカワとの価格差をチェック
 - （任意）比較ジャンル追加は compare.js の GENRES に1行足すだけ（ドラレコ等はカテゴリ名の対応要確認）
