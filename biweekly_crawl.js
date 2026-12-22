@@ -15,6 +15,7 @@
  */
 const { execFileSync } = require('child_process');
 const http = require('http');
+const path = require('path');
 const crawler = require('./crawler');
 
 const ANCHOR = new Date(2026, 9, 19); // 2026-10-19（月）＝初回
@@ -31,7 +32,15 @@ const DAY = 24 * 60 * 60 * 1000;
 const log = (m) => console.log(`[${new Date().toLocaleString('ja-JP')}] ${m}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// クリックでログを開く。osascript の通知はクリックすると空のスクリプトエディタが開くので、terminal-notifier が使えないときだけ使う
 function notify(msg) {
+  try {
+    execFileSync('/opt/homebrew/bin/terminal-notifier', ['-title', 'みつかる君 サーチくん', '-message', msg, '-sound', 'Glass',
+      '-execute', `/usr/bin/open '${path.join(__dirname, 'biweekly.log')}'`], { timeout: 10000, stdio: 'pipe' });
+    return;
+  } catch (e) {
+    log(`terminal-notifier で出せんから osascript で出す: ${e.message.split('\n')[0]}`);
+  }
   try {
     execFileSync('osascript', ['-e',
       `display notification ${JSON.stringify(msg)} with title "みつかる君 サーチくん" sound name "Glass"`],
