@@ -11,9 +11,10 @@
  * BASE フォルダ自体が無い端末では何もせずスキップする（Dropbox の根っこを勝手に作らない）。
  */
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-const DEFAULT_BASE = '/Users/dezigozigmail.com/Dropbox/会社/仕事/マイドキュメント/Ｍ／G/架装品/みつかる君';
+const DEFAULT_BASE = path.join(os.homedir(), 'Dropbox/会社/仕事/マイドキュメント/Ｍ／G/架装品/みつかる君');
 
 function exportBase() {
   return process.env.MITSUCAL_EXPORT_BASE || DEFAULT_BASE;
